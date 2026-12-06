@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>가계부 앱</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="https://js.tosspayments.com/v2/standard"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>가계부 앱</h1>
+    <div id="who" class="who"></div>
+  </header>
+
+  <section id="login" class="card">
+    <h2>로그인</h2>
+    <form id="login-form">
+      <input id="email" type="email" placeholder="이메일" required>
+      <input id="password" type="password" placeholder="비밀번호(6자 이상)" required minlength="6">
+      <div class="row">
+        <button type="submit">로그인</button>
+        <button type="button" id="signup">가입</button>
+        <button type="button" id="google">구글로 로그인</button>
+      </div>
+    </form>
+    <p id="login-msg" class="muted"></p>
+  </section>
+
+  <section class="card">
+    <h2>이번 달 요약</h2>
+    <div class="sum">
+      <div><span class="k">수입</span><span id="sum-in" class="v">0원</span></div>
+      <div><span class="k">지출</span><span id="sum-out" class="v">0원</span></div>
+      <div><span class="k">남은 돈</span><span id="sum-left" class="v">0원</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>기록하기</h2>
+    <form id="entry-form" class="entry">
+      <input id="f-date" type="date" required>
+      <select id="f-kind"><option>지출</option><option>수입</option></select>
+      <input id="f-item" placeholder="항목 (예: 점심)" required>
+      <input id="f-amount" type="number" min="1" placeholder="금액(원)" required>
+      <button type="submit">추가</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>목록</h2>
+    <table>
+      <thead><tr><th>날짜</th><th>구분</th><th>항목</th><th class="r">금액</th><th></th></tr></thead>
+      <tbody id="list"></tbody>
+    </table>
+    <p id="list-msg" class="muted"></p>
+  </section>
+
+  <section class="card">
+    <h2>이번 달 코멘트</h2>
+    <p id="lock-msg" class="muted">결제를 마치면 코멘트 버튼이 열립니다.</p>
+    <div class="row">
+      <button type="button" id="pay">AI 코멘트 열기 (테스트 결제 1,000원)</button>
+      <button type="button" id="comment">이번 달 코멘트</button>
+    </div>
+    <div id="payment-method"></div>
+    <div id="agreement"></div>
+    <p id="comment-out" class="comment"></p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

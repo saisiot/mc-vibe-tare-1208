@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>결제 실패</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+  <h1>결제가 끝나지 않았습니다</h1>
+  <section class="card">
+    <p>이유: <b id="msg"></b></p>
+    <p class="muted">코드: <span id="code"></span></p>
+    <p><a href="/">가계부로 돌아가기</a></p>
+  </section>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  document.getElementById('msg').textContent = q.get('message') || '알 수 없음';
+  document.getElementById('code').textContent = q.get('code') || '-';
+</script>
+</body></html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>결제 결과</title><link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+</head>
+<body><main>
+  <h1>결제 결과</h1>
+  <section class="card">
+    <p>주문 번호: <b id="order"></b></p>
+    <p>금액: <b id="amount"></b></p>
+    <p id="status" class="muted"></p>
+    <p><button type="button" id="comment" disabled>이번 달 코멘트</button></p>
+    <p id="comment-out" class="comment"></p>
+    <p><a href="/">가계부로 돌아가기</a></p>
+  </section>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  document.getElementById('order').textContent = q.get('orderId') || '-';
+  document.getElementById('amount').textContent = Number(q.get('amount') || 0).toLocaleString('ko-KR') + '원';
+  // 7단계: 서버 함수(api/confirm.js)가 토스에 승인을 요청한다. 승인이 끝나야 코멘트 버튼이 열린다.
+  (async () => {
+    const st = document.getElementById('status');
+    if (!q.get('paymentKey') || !q.get('orderId') || !q.get('amount')) {
+      st.textContent = '결제창에서 돌아온 정보가 없습니다. 가계부에서 테스트 결제를 시작해 주세요.';
+      return;
+    }
+    st.textContent = '서버에서 결제를 확인하는 중…';
+    const res = await fetch('/api/confirm', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ paymentKey: q.get('paymentKey'), orderId: q.get('orderId'), amount: q.get('amount') }),
+    });
+    const j = await res.json();
+    if (res.ok) {
+      localStorage.setItem('paid_ai_comment', 'yes');
+      st.textContent = '결제가 승인되었습니다. 이제 「이번 달 코멘트」 버튼이 열립니다(가계부 첫 화면에서도 열려 있습니다).';
+      document.getElementById('comment').disabled = false;
+    } else {
+      st.textContent = '승인되지 않았습니다: ' + j.error;
+    }
+  })();
+  // 완료 페이지의 코멘트 버튼 — 이번 달 지출을 표에서 읽어 서버 함수로 보낸다(가계부 첫 화면과 같은 동작).
+  document.getElementById('comment').onclick = async () => {
+    const out = document.getElementById('comment-out');
+    out.textContent = '코멘트를 만드는 중…';
+    const db = supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
+    const m = new Date().toISOString().slice(0, 7);
+    const { data, error } = await db.from('ledger').select('date,item,amount,kind').eq('kind', '지출').gte('date', m + '-01');
+    if (error) { out.textContent = '오류: ' + (error.code || '') + ' ' + error.message; return; }
+    const spend = (data || []).filter((r) => String(r.date).startsWith(m)).map((r) => ({ date: r.date, item: r.item, amount: r.amount }));
+    const res = await fetch('/api/comment', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ spend }) });
+    const j = await res.json();
+    out.textContent = res.ok ? j.comment : '오류: ' + (j.error || res.status);
+  };
+</script>
+</body></html>

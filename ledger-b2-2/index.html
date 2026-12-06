@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>가계부 앱</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>가계부 앱</h1>
+  </header>
+
+
+  <section class="card">
+    <h2>이번 달 요약</h2>
+    <div class="sum">
+      <div><span class="k">수입</span><span id="sum-in" class="v">0원</span></div>
+      <div><span class="k">지출</span><span id="sum-out" class="v">0원</span></div>
+      <div><span class="k">남은 돈</span><span id="sum-left" class="v">0원</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>기록하기</h2>
+    <form id="entry-form" class="entry">
+      <input id="f-date" type="date" required>
+      <select id="f-kind"><option>지출</option><option>수입</option></select>
+      <input id="f-item" placeholder="항목 (예: 점심)" required>
+      <input id="f-amount" type="number" min="1" placeholder="금액(원)" required>
+      <button type="submit">추가</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>목록</h2>
+    <table>
+      <thead><tr><th>날짜</th><th>구분</th><th>항목</th><th class="r">금액</th><th></th></tr></thead>
+      <tbody id="list"></tbody>
+    </table>
+    <p id="list-msg" class="muted"></p>
+  </section>
+
+</main>
+<script src="app.js"></script>
+</body>
+</html>

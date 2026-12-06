@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>팀 실적 대시보드</title>
+  <style>
+    :root { font-family: system-ui, sans-serif; color: #18212b; background: #f3f7fa; }
+    * { box-sizing: border-box; }
+    main { width: min(920px, calc(100% - 32px)); margin: 32px auto; }
+    h1, h2, p, dl { margin: 0; }
+    h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); }
+    h2 { font-size: 1.2rem; }
+    section { background: white; border: 1px solid #dae4ec; padding: 18px; margin-top: 16px; }
+    #data-label, small { color: #425365; }
+    #data-label { margin-top: 6px; }
+    dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 14px; }
+    dd { margin: 4px 0 0; font-weight: 700; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+    ul { list-style: none; padding: 0; margin: 12px 0 0; }
+    li { display: grid; grid-template-columns: 3rem 1fr minmax(3rem, 6rem); align-items: center; gap: 10px; margin-top: 8px; }
+    meter { inline-size: 100%; block-size: 17px; accent-color: #254b74; }
+    .amount { text-align: right; font-variant-numeric: tabular-nums; }
+    .table-wrapper { overflow-x: auto; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #dae4ec; }
+    th { background: #edf3f7; }
+    #error { margin-top: 16px; color: #a12332; }
+  </style>
+  <script defer src="data.js"></script>
+</head>
+<body>
+  <main>
+    <h1>팀 실적 대시보드</h1>
+    <p id="data-label"></p>
+    <p id="error" role="status"></p>
+    <div id="dashboard" hidden>
+      <section aria-label="전체 실적 요약">
+        <dl>
+          <div><dt>총 목표</dt><dd id="target"></dd></div>
+          <div><dt>총 실적</dt><dd id="actual"></dd></div>
+          <div><dt>달성률</dt><dd id="rate"></dd></div>
+        </dl>
+      </section>
+      <section>
+        <h2>지역별 실적</h2>
+        <small>실적이 큰 지역부터 표시합니다. 단위는 만원입니다.</small>
+        <ul id="regions"></ul>
+      </section>
+      <section>
+        <h2>실적 상세</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th scope="col">월</th><th scope="col">지역</th><th scope="col">제품군</th><th scope="col">목표(만원)</th><th scope="col">실적(만원)</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script>
+    addEventListener("DOMContentLoaded", () => {
+      const byId = (id) => document.getElementById(id);
+      const amount = new Intl.NumberFormat("ko-KR");
+      const data = window.TEAM_SALES;
+      function isRow(row) {
+        return row && Number.isInteger(row.month) && row.month >= 1 && row.month <= 12 &&
+          typeof row.region === "string" && row.region.trim() &&
+          typeof row.product === "string" && row.product.trim() &&
+          Number.isSafeInteger(row.target) && row.target >= 0 &&
+          Number.isSafeInteger(row.actual) && row.actual >= 0;
+      }
+      if (!data || !Array.isArray(data.rows) || !data.rows.length || !data.rows.every(isRow)) {
+        byId("error").textContent = "data.js의 실적 자료를 확인해 주세요.";
+        return;
+      }
+
+      let target = 0;
+      let actual = 0;
+      const regions = new Map();
+      for (const row of data.rows) {
+        target += row.target;
+        actual += row.actual;
+        regions.set(row.region, (regions.get(row.region) ?? 0) + row.actual);
+        const line = byId("rows").insertRow();
+        const cells = [row.month + "월", row.region, row.product, amount.format(row.target), amount.format(row.actual)];
+        cells.forEach((value, index) => {
+          const cell = line.insertCell();
+          cell.textContent = value;
+          if (index >= 3) cell.className = "amount";
+        });
+      }
+      byId("data-label").textContent = data.label || "팀 실적 자료";
+      byId("target").textContent = amount.format(target) + "만원";
+      byId("actual").textContent = amount.format(actual) + "만원";
+      byId("rate").textContent = target ? (actual / target * 100).toFixed(1) + "%" : "계산 대상 없음";
+      const sorted = [...regions].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ko"));
+      for (const [region, value] of sorted) {
+        const item = document.createElement("li");
+        const name = document.createElement("span");
+        const bar = document.createElement("meter");
+        const total = document.createElement("span");
+        name.textContent = region;
+        bar.max = Math.max(sorted[0][1], 1);
+        bar.value = value;
+        bar.setAttribute("aria-label", region + " 실적");
+        total.textContent = amount.format(value);
+        total.className = "amount";
+        item.append(name, bar, total);
+        byId("regions").append(item);
+      }
+      byId("dashboard").hidden = false;
+    });
+  </script>
+</body>
+</html>
