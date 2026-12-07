@@ -28,7 +28,7 @@ cd ~/Desktop
 git clone https://github.com/saisiot/mc-vibe-tare-1208.git
 ```
 
-바탕화면에 **mc-vibe-tare-1208** 폴더가 생기고, 안에서 **1-3-excel**과 **ledger**가 보이면 준비 완료예요.
+바탕화면에 **mc-vibe-tare-1208** 폴더가 생기고, 안에서 **1-6-excel**과 **ledger**가 보이면 준비 완료예요.
 
 ## Code에서 해당 차시 폴더 열기
 
@@ -37,7 +37,11 @@ Claude 앱에서 **Code → 새로 만들기 → 이 컴퓨터 → 폴더 열기
 | 수업 | 열 폴더 |
 | --- | --- |
 | 1-2 첫 페이지 만들기 | `mc-vibe-tare-1208` 안에 빈 `1-2-hello`를 만들고 엽니다. 막혔을 때는 `1-2-hello-join`을 엽니다. |
-| 1-3~1-7 엑셀과 PPT | `1-3-excel`부터 `1-7-debug`까지 차시별 폴더를 엽니다. 1-3~1-5의 완성 예시는 이름 끝이 `-join`인 폴더에 있어요. |
+| 1-3 요청하기 | `1-3-prompts` (합류: `1-3-prompts-join`) |
+| 1-4 Python | `1-4-python` |
+| 1-5 피복 신청서 | `1-5-excel-mission` |
+| 1-6 실적 분석 | `1-6-excel` (합류: `1-6-excel-join`) |
+| 1-7 PPT 보고서 | `1-7-ppt` (합류: `1-7-ppt-join`) |
 | 2-1~2-3 검수·검산·정리 | `2-1-review`, `2-2-skill`, `2-3-cleanup` |
 | 2-4 가계부 시작 | `ledger`. 2-6 이후 가계부 앱을 이어서 실습할 때도 작업하던 폴더를 엽니다. |
 | 2-5 팀 실적 대시보드 | `team-sales` |
