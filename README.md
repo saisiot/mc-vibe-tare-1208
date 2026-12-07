@@ -36,6 +36,7 @@ Claude 앱에서 **Code → 새로 만들기 → 이 컴퓨터 → 폴더 열기
 
 | 수업 | 열 폴더 |
 | --- | --- |
+| 1-1 매달 하던 일 보기 | `1-1-start` 안의 `team_sales.xlsx`와 `report_2026-09.pptx`를 탐색기에서 열어 보기만 해요. |
 | 1-2 첫 페이지 만들기 | `mc-vibe-tare-1208` 안에 빈 `1-2-hello`를 만들고 엽니다. 막혔을 때는 `1-2-hello-join`을 엽니다. |
 | 1-3 요청하기 | `1-3-prompts` (합류: `1-3-prompts-join`) |
 | 1-4 Python | `1-4-python` |
