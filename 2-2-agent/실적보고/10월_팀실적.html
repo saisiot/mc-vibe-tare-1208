@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>10월 팀 실적 보고서</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 16px;
+      background: #f4f6f5;
+      color: #1d3029;
+      font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.5;
+    }
+    main {
+      max-width: 640px;
+      margin: auto;
+      padding: clamp(20px, 5vw, 44px);
+      border: 1px solid #d8e2dd;
+      border-radius: 12px;
+      background: white;
+    }
+    h1 { margin: 0 0 28px; font-size: clamp(24px, 5vw, 34px); }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    caption { margin-bottom: 10px; text-align: left; font-weight: 700; }
+    th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #d8e2dd; }
+    thead { background: #e9f1ec; }
+    th:last-child, td { text-align: right; }
+    tbody th { font-weight: 400; }
+    tfoot { font-weight: 700; background: #f1f6f3; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>10월 팀 실적 보고서</h1>
+    <table>
+      <caption>지역별 실적</caption>
+      <thead>
+        <tr><th scope="col">지역</th><th scope="col">목표(만원)</th><th scope="col">실적(만원)</th><th scope="col">달성률</th></tr>
+      </thead>
+      <tbody>
+          <tr><th scope="row">서울</th><td>8,205</td><td>8,891</td><td>108.4%</td></tr>
+          <tr><th scope="row">경기</th><td>8,205</td><td>8,783</td><td>107.0%</td></tr>
+          <tr><th scope="row">부산</th><td>7,755</td><td>7,432</td><td>95.8%</td></tr>
+          <tr><th scope="row">대전</th><td>7,305</td><td>7,543</td><td>103.3%</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><th scope="row">합계</th><td>31,470</td><td>32,649</td><td>103.7%</td></tr>
+      </tfoot>
+    </table>
+  </main>
+</body>
+</html>
