@@ -1,0 +1,27 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Noto Sans KR,37,&H00FFFFFF,&H00FFFFFF,&H00121B27,&H86121B27,-1,0,0,0,100,100,0,0,1,4,0,2,34,34,300,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.60,Default,,0,0,0,,일단은 옵시디언을 선택했던 가장\N큰 이유는 마크다운이라는
+Dialogue: 0,0:00:02.60,0:00:05.20,Default,,0,0,0,,개념이었어요
+Dialogue: 0,0:00:05.20,0:00:09.00,Default,,0,0,0,,마크다운이라는 문법 체계 그리고\N파일 포매팅 시스템이
+Dialogue: 0,0:00:09.00,0:00:11.55,Default,,0,0,0,,.txt처럼 어떤 컴퓨터에서든지\Ntxt 파일, csv 파일은
+Dialogue: 0,0:00:11.55,0:00:14.10,Default,,0,0,0,,열리잖아요
+Dialogue: 0,0:00:14.10,0:00:15.60,Default,,0,0,0,,마크다운도 사실 그런 거예요
+Dialogue: 0,0:00:15.60,0:00:18.60,Default,,0,0,0,,이게 운영 체계나 컴퓨터\N상관없이 일반적인 포맷을 잡고
+Dialogue: 0,0:00:18.60,0:00:21.60,Default,,0,0,0,,있는 체계다 보니까
+Dialogue: 0,0:00:21.60,0:00:25.40,Default,,0,0,0,,어떤 뷰어로도 열 수도 있고\N범용적으로 쓸 수 있는 데이터다
+Dialogue: 0,0:00:25.40,0:00:29.20,Default,,0,0,0,,그때 생각 굉장히 적절했던 게\N클로드 코드가 등장하면서
+Dialogue: 0,0:00:29.20,0:00:30.96,Default,,0,0,0,,마크다운의 신세계가 열렸잖아요
+Dialogue: 0,0:00:30.96,0:00:33.30,Default,,0,0,0,,마크다운이 에이전트가 됐죠 이제
+Dialogue: 0,0:00:33.30,0:00:36.34,Default,,0,0,0,,그래서 돌아보니까 저는 제\N옵시디언 볼트에 있는
+Dialogue: 0,0:00:36.34,0:00:39.50,Default,,0,0,0,,만여 개의 파일들을 그냥 제\N메모리로 쓰고 있었더라고요
